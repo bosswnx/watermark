@@ -1,7 +1,7 @@
 use anyhow::{anyhow, Context, Result};
 use clap::{ArgGroup, Parser, ValueEnum};
 use exif::{Tag, Value};
-use image::{DynamicImage, GenericImageView, ImageBuffer, Rgba};
+use image::{DynamicImage, GenericImageView, Rgba};
 use imageproc::drawing::{draw_text_mut};
 use rusttype::{Font, Scale};
 use std::fs::{self, File};
@@ -23,7 +23,7 @@ enum Position {
 #[command(group(ArgGroup::new("input").required(true).args(["path"])))]
 struct Cli {
     /// Path to image file or directory containing images
-    #[arg(short, long, value_name = "PATH")]
+    #[arg(long, value_name = "PATH")]
     path: PathBuf,
 
     /// TrueType font file path (.ttf)

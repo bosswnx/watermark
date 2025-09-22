@@ -1,1 +1,8 @@
+target/
+.DS_Store
+
+# Test outputs
+test/*_watermark/
+tests/tmp/
 /target
+tests/output/
